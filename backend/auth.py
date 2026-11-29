@@ -17,8 +17,25 @@ from pydantic import BaseModel
 DATABASE_PATH = Path(__file__).with_name("factroot.db")
 SESSION_COOKIE = "factroot_session"
 SESSION_LIFETIME_SECONDS = 7 * 24 * 60 * 60
+# Seed the project-provided trusted X accounts on every startup.
+# Account handles are used as labels until the team confirms preferred Arabic names.
 DEFAULT_SOURCES = [
+    ("spagov", "spagov"),
+    ("SPAregions", "SPAregions"),
+    ("alekhbariyatv", "alekhbariyatv"),
+    ("AlArabiya", "AlArabiya"),
+    ("sabqorg", "sabqorg"),
+    ("AlwatanSA", "AlwatanSA"),
+    ("media_ksa", "media_ksa"),
     ("MOISaudiArabia", "وزارة الداخلية"),
+    ("KSAMOFA", "KSAMOFA"),
+    ("modgovksa", "modgovksa"),
+    ("spaeconomic", "spaeconomic"),
+    ("spa_sci", "spa_sci"),
+    ("spa_eng", "spa_eng"),
+    ("spaqualitylife", "spaqualitylife"),
+    ("SPA_Spor", "SPA_Spor"),
+    # Keep the original default sources already used by existing installations.
     ("DgaGovSa", "هيئة الحكومة الرقمية"),
     ("ncgr_gov_sa", "المركز الوطني لنظم الموارد الحكومية"),
     ("CGCSaudi", "مركز التواصل الحكومي"),
@@ -134,17 +151,15 @@ def initialize_database():
             """
         )
 
-        source_count = connection.execute(
-            "SELECT COUNT(*) FROM trusted_sources"
-        ).fetchone()[0]
-        if source_count == 0:
-            connection.executemany(
-                """
-                INSERT INTO trusted_sources (account, label, is_active, created_at)
-                VALUES (?, ?, 1, ?)
-                """,
-                [(account, label, int(time.time())) for account, label in DEFAULT_SOURCES],
-            )
+        # Add missing defaults even when this database already contains sources.
+        # INSERT OR IGNORE preserves existing labels and active/inactive settings.
+        connection.executemany(
+            """
+            INSERT OR IGNORE INTO trusted_sources (account, label, is_active, created_at)
+            VALUES (?, ?, 1, ?)
+            """,
+            [(account, label, int(time.time())) for account, label in DEFAULT_SOURCES],
+        )
 
 
 def normalize_email(email: str):
