@@ -27,7 +27,7 @@ DEFAULT_SOURCES = [
     ("sabqorg", "sabqorg"),
     ("AlwatanSA", "AlwatanSA"),
     ("media_ksa", "media_ksa"),
-    ("MOISaudiArabia", "MOISaudiArabia"),
+    ("MOISaudiArabia", "وزارة الداخلية"),
     ("KSAMOFA", "KSAMOFA"),
     ("modgovksa", "modgovksa"),
     ("spaeconomic", "spaeconomic"),
