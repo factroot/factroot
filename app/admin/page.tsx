@@ -153,6 +153,67 @@ export default function AdminPage() {
     dark: isArabic ? "الوضع الداكن" : "Dark Mode",
     language: isArabic ? "اللغة" : "Language",
   };
+     const sourceNamesAr: Record<string, string> = {
+    spagov: "وكالة الأنباء السعودية",
+    SPAregions: "مناطق وكالة الأنباء السعودية",
+    alekhbariyatv: "قناة الإخبارية",
+    AlArabiya: "قناة العربية",
+    sabqorg: "صحيفة سبق",
+    AlwatanSA: "صحيفة الوطن",
+    media_ksa: "وزارة الإعلام",
+    MOISaudiArabia: "وزارة الداخلية",
+    KSAMOFA: "وزارة الخارجية",
+    modgovksa: "وزارة الدفاع",
+    spaeconomic: "الاقتصاد - وكالة الأنباء السعودية",
+    spa_sci: "العلوم - وكالة الأنباء السعودية",
+    spa_eng: "وكالة الأنباء السعودية بالإنجليزية",
+    spaqualitylife: "جودة الحياة - وكالة الأنباء السعودية",
+    SPA_Spor: "الرياضة - وكالة الأنباء السعودية",
+    DgaGovSa: "هيئة الحكومة الرقمية",
+    ncgr_gov_sa: "المركز الوطني لنظم الموارد الحكومية",
+    CGCSaudi: "مركز التواصل الحكومي",
+  }; 
+  const sourceNamesEn: Record<string, string> = {
+    spagov: "Saudi Press Agency",
+    SPAregions: "SPA Regions",
+    alekhbariyatv: "Al Ekhbariya TV",
+    AlArabiya: "Al Arabiya",
+    sabqorg: "Sabq",
+    AlwatanSA: "Al Watan",
+    media_ksa: "Ministry of Media",
+    MOISaudiArabia: "Ministry of Interior",
+    KSAMOFA: "Ministry of Foreign Affairs",
+    modgovksa: "Ministry of Defense",
+    spaeconomic: "SPA Economic",
+    spa_sci: "SPA Science",
+    spa_eng: "SPA English",
+    spaqualitylife: "SPA Quality of Life",
+    SPA_Spor: "SPA Sports",
+    DgaGovSa: "Digital Government Authority",
+    ncgr_gov_sa: "National Center for Government Resource Systems",
+    CGCSaudi: "Center for Government Communication",
+  };
+
+  const resultStatusEn: Record<string, string> = {
+    "الخبر مدعوم من مصدر رسمي": "Supported by an official source",
+    "الخبر متعارض مع مصدر رسمي": "Contradicted by an official source",
+    "لم نجد دليلًا رسميًا كافيًا": "Insufficient official evidence",
+    "لم نجد منشورًا حكوميًا مطابقًا حاليًا": "No matching official post was found",
+    "تم اكتشاف تهديد محتمل في الرابط": "A potential threat was detected in the link",
+    "لم يتم العثور على تهديد معروف للرابط": "No known threat was found in the link",
+    "تعذر تشغيل تحليل الذكاء الاصطناعي مؤقتًا. حاول مرة أخرى.":
+      "AI analysis is temporarily unavailable. Please try again.",
+  };
+
+    function displaySourceName(source: TrustedSource) {
+    return isArabic
+      ? sourceNamesAr[source.account] ?? source.label
+      : sourceNamesEn[source.account] ?? source.label;
+  }
+
+  function displayResultStatus(status: string) {
+    return isArabic ? status : resultStatusEn[status] ?? status;
+  }
 
   async function loadDashboard() {
     setLoading(true);
@@ -449,7 +510,7 @@ export default function AdminPage() {
               {sources.map((source) => (
                 <div key={source.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 14, flexWrap: "wrap", padding: 14, border: `1px solid ${palette.border}`, borderRadius: 12, background: palette.sourceCard }}>
                   <div>
-                    <strong style={{ display: "block", color: palette.text, marginBottom: 4 }}>{source.label}</strong>
+                    <strong style={{ display: "block", color: palette.text, marginBottom: 4 }}>{displaySourceName(source)}</strong>
                     <span dir="ltr" style={{ color: palette.link }}>@{source.account}</span>
                   </div>
                   <button type="button" onClick={() => toggleSource(source)} disabled={updatingId === source.id} aria-label={`${source.is_active ? t.deactivateSource : t.activateSource} ${source.label}`} style={{ padding: "7px 12px", border: `1px solid ${source.is_active ? "#FCA5A5" : "#86EFAC"}`, borderRadius: 8, background: palette.button, color: source.is_active ? "#DC2626" : "#16A34A", fontWeight: 700, cursor: "pointer" }}>
@@ -482,7 +543,7 @@ export default function AdminPage() {
                     {activity.map((item) => (
                       <tr key={item.id} style={{ borderTop: `1px solid ${palette.border}` }}>
                         <td style={{ padding: 12, color: palette.text }}>{item.actor_type === "guest" ? t.guest : item.actor_name || t.unnamedUser}</td>
-                        <td style={{ padding: 12, color: palette.text }}>{item.status}</td>
+                        <td style={{ padding: 12, color: palette.text }}>{displayResultStatus(item.status)}</td>
                         <td style={{ padding: 12, color: palette.link, fontWeight: 700 }}>{item.match_score === null ? "—" : `${item.match_score}%`}</td>
                         <td style={{ padding: 12, color: palette.muted }}>{new Date(item.created_at * 1000).toLocaleString(isArabic ? "ar-SA" : "en-US")}</td>
                       </tr>
