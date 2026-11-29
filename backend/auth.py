@@ -18,12 +18,22 @@ DATABASE_PATH = Path(__file__).with_name("factroot.db")
 SESSION_COOKIE = "factroot_session"
 SESSION_LIFETIME_SECONDS = 7 * 24 * 60 * 60
 DEFAULT_SOURCES = [
+    ("spagov", "وكالة الأنباء السعودية"),
+    ("SPAregions", "وكالة الأنباء السعودية - المناطق"),
+    ("alekhbariyatv", "قناة الإخبارية"),
+    ("AlArabiya", "العربية"),
+    ("sabqorg", "صحيفة سبق"),
+    ("AlwatanSA", "صحيفة الوطن"),
+    ("media_ksa", "وزارة الإعلام"),
     ("MOISaudiArabia", "وزارة الداخلية"),
-    ("DgaGovSa", "هيئة الحكومة الرقمية"),
-    ("ncgr_gov_sa", "المركز الوطني لنظم الموارد الحكومية"),
-    ("CGCSaudi", "مركز التواصل الحكومي"),
+    ("KSAMOFA", "وزارة الخارجية"),
+    ("modgovksa", "وزارة الدفاع"),
+    ("spaeconomic", "وكالة الأنباء السعودية - الاقتصاد"),
+    ("spa_sci", "وكالة الأنباء السعودية - العلوم"),
+    ("spa_eng", "وكالة الأنباء السعودية - الإنجليزية"),
+    ("spaqualitylife", "برنامج جودة الحياة"),
+    ("SPA_Spor", "وكالة الأنباء السعودية - الرياضة"),
 ]
-
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 
@@ -74,79 +84,22 @@ def initialize_database():
             """
             CREATE TABLE IF NOT EXISTS users (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL,
-                email TEXT NOT NULL UNIQUE COLLATE NOCASE,
-                password_hash TEXT NOT NULL,
-                role TEXT NOT NULL DEFAULT 'user'
-                    CHECK (role IN ('user', 'admin')),
-                is_active INTEGER NOT NULL DEFAULT 1,
-                created_at INTEGER NOT NULL
-            );
-
-            CREATE TABLE IF NOT EXISTS sessions (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                user_id INTEGER NOT NULL,
-                token_hash TEXT NOT NULL UNIQUE,
-                expires_at INTEGER NOT NULL,
-                created_at INTEGER NOT NULL,
-                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-            );
-
-            CREATE INDEX IF NOT EXISTS idx_sessions_token_hash
-            ON sessions(token_hash);
-
-            CREATE TABLE IF NOT EXISTS password_resets (
-                email TEXT PRIMARY KEY COLLATE NOCASE,
-                otp_salt TEXT NOT NULL,
-                otp_hash TEXT NOT NULL,
-                expires_at INTEGER NOT NULL,
-                attempts INTEGER NOT NULL DEFAULT 0,
-                sent_at INTEGER NOT NULL,
-                reset_token_hash TEXT,
-                reset_expires_at INTEGER
-            );
-
-            CREATE TABLE IF NOT EXISTS verification_history (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                user_id INTEGER,
-                guest_hash TEXT,
-                news_text TEXT NOT NULL,
-                result_status TEXT NOT NULL,
-                best_match_json TEXT,
-                created_at INTEGER NOT NULL,
-                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-                CHECK (user_id IS NOT NULL OR guest_hash IS NOT NULL)
-            );
-
-            CREATE INDEX IF NOT EXISTS idx_history_user_id
-            ON verification_history(user_id, created_at DESC);
-
-            CREATE INDEX IF NOT EXISTS idx_history_guest_hash
-            ON verification_history(guest_hash);
-
-            CREATE TABLE IF NOT EXISTS trusted_sources (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                account TEXT NOT NULL UNIQUE COLLATE NOCASE,
-                label TEXT NOT NULL,
-                is_active INTEGER NOT NULL DEFAULT 1,
-                created_at INTEGER NOT NULL
+                name TEXT NOT NULL
             );
             """
         )
 
-        source_count = connection.execute(
-            "SELECT COUNT(*) FROM trusted_sources"
-        ).fetchone()[0]
-        if source_count == 0:
-            connection.executemany(
-                """
-                INSERT INTO trusted_sources (account, label, is_active, created_at)
-                VALUES (?, ?, 1, ?)
-                """,
-                [(account, label, int(time.time())) for account, label in DEFAULT_SOURCES],
-            )
-
-
+        connection.executemany(
+            """
+            INSERT OR IGNORE INTO trusted_sources
+            (account, label, is_active, created_at)
+            VALUES (?, ?, 1, ?)
+            """,
+            [
+                (account, label, int(time.time()))
+                for account, label in DEFAULT_SOURCES
+            ],
+        )
 def normalize_email(email: str):
     return email.strip().lower()
 
