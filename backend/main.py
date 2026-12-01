@@ -700,12 +700,30 @@ def check_news(
             "message": "لا توجد مصادر موثوقة نشطة حاليًا.",
         }
 
-       # نستخدم الكلمات الأصلية عند البحث في X دون تغيير الحروف العربية
-    search_words = [
-        word.strip(".,،!؟:;؛#@()[]{}\"'")
-        for word in news.text.split()
-        if len(word.strip(".,،!؟:;؛#@()[]{}\"'")) >= 3
-    ][:8]
+    # Keep the original spelling for X, but filter stop words and duplicates
+    # using the normalized keyword list. This avoids searching mostly on filler
+    # words at the beginning of a news sentence.
+    normalized_keywords = set(keywords)
+    search_words = []
+    seen_search_words = set()
+    for raw_word in news.text.split():
+        original_word = raw_word.strip(".,،!؟:;؛#@()[]{}\\\"'")
+        normalized_word = clean_text(original_word)
+        if (
+            len(normalized_word) >= 3
+            and normalized_word in normalized_keywords
+            and normalized_word not in seen_search_words
+        ):
+            search_words.append(original_word)
+            seen_search_words.add(normalized_word)
+        if len(search_words) == 8:
+            break
+
+    if not search_words:
+        return {
+            "status": "خطأ",
+            "message": "لم نتمكن من تجهيز كلمات مناسبة للبحث في المصادر الرسمية.",
+        }
 
     # =========================
     # البحث داخل الحسابات الحكومية
