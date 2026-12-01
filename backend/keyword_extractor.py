@@ -190,7 +190,8 @@ def build_x_search_query(
     selected: list[str] = []
 
     for word in search_words:
-        safe_word = clean_text(word)
+        # Strip query operators/punctuation but keep the original Arabic spelling.
+        safe_word = re.sub(r"[^\w]", "", word, flags=re.UNICODE).strip("_")
         if not safe_word:
             continue
 
