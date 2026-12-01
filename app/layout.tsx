@@ -27,12 +27,12 @@ export default function RootLayout({
 }>) {
   // Root layout: wraps every page and provides the shared document direction and font classes.
   return (
-    {/* Global document element: the language and direction are updated by the page language controls. */}
     <html
       lang="ar"
       dir="rtl"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      {/* Global document element: the language and direction are updated by the page language controls. */}
       {/* Shared body container: flex layout keeps page content inside the full-height document. */}
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
