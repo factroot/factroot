@@ -514,6 +514,7 @@ const aiExplanation =
     ? result?.ai_analysis?.explanation_ar
     : result?.ai_analysis?.explanation_en;
 
+// Result color tokens: update these colors to change the AI status panel for each verdict.
 const aiStatusBackground = aiUnavailable
   ? "#FEE2E2"
   : hasStrongMatch
@@ -565,7 +566,9 @@ const aiStatusText =
     return () => window.removeEventListener("keydown", closeMenu);
   }, [accountMenuOpen]);
 
+  // The main page styles below control the page background, spacing, and overall visual layout.
   return (
+    {/* Main page canvas: adjust the gradient, spacing, and font here to restyle the full page. */}
     <main
       id="main-content"
       tabIndex={-1}
@@ -600,6 +603,7 @@ const aiStatusText =
       <a className="factroot-skip-link" href="#news-input">
         {language === "ar" ? "تجاوز إلى إدخال الخبر" : "Skip to news input"}
       </a>
+      {/* Decorative blue glow on the left side of the page background. */}
  {/* دائرة كبيرة يسار */}
 <div
   style={{
@@ -615,6 +619,7 @@ const aiStatusText =
   }}
 />
 
+{/* Decorative blue glow on the right side of the page background. */}
 {/* دائرة كبيرة يمين */}
 <div
   style={{
@@ -630,6 +635,7 @@ const aiStatusText =
   }}
 />
 
+{/* Low-opacity background logo; change its size or opacity for a softer watermark. */}
 {/* شعار بالخلفية */}
 <img
   src="/logo.png"
@@ -646,6 +652,7 @@ const aiStatusText =
   }}
 />
 
+{/* Decorative dot pattern; adjust its color, size, and opacity to change the background detail. */}
 {/* نقاط زخرفية */}
 <div
   style={{
@@ -677,6 +684,7 @@ const aiStatusText =
   }}
 />
 
+      {/* Header: this section controls the logo, navigation, and top-level account actions. */}
       {/* =========================
           الهيدر
       ========================= */}
@@ -706,6 +714,7 @@ const aiStatusText =
             gap: 12,
           }}
         >
+          {/* Main brand logo: adjust width and height to change its display size. */}
           <img
             src="/logo.png"
             className="factroot-logo"
@@ -770,6 +779,7 @@ const aiStatusText =
     transformOrigin: "top right",
   }}
 >
+  {/* Theme switcher container: edit its size, border, and surface colors here. */}
   {/* Dark / Light */}
   <div
     style={{
@@ -788,6 +798,7 @@ const aiStatusText =
       boxSizing: "border-box",
     }}
   >
+    {/* Dark mode button: update its active background, icon color, and shadow here. */}
     {/* Moon */}
     <button
       type="button"
@@ -821,6 +832,7 @@ const aiStatusText =
       ☾
     </button>
 
+    {/* Light mode button: update its active background, icon color, and shadow here. */}
     {/* Sun */}
     <button
       type="button"
@@ -855,6 +867,7 @@ const aiStatusText =
     </button>
   </div>
 
+  {/* Divider between the theme and language controls. */}
   {/* Divider */}
   <div
     style={{
@@ -866,6 +879,7 @@ const aiStatusText =
     }}
   />
 
+  {/* Language switcher container: edit the selected and unselected button colors here. */}
   {/* AR / EN */}
   <div
     style={{
@@ -952,6 +966,7 @@ const aiStatusText =
   </div>
 </div>
 
+          {/* Navigation button: adjust the font, spacing, and hover treatment for this link. */}
           <button
             type="button"
             style={{
@@ -969,6 +984,7 @@ const aiStatusText =
            {language === "ar" ? "كيف يعمل؟" : "How It Works?"}
           </button>
 
+          {/* About navigation button: keep its style consistent with the other header links. */}
           <button
             type="button"
             style={{
@@ -987,6 +1003,7 @@ const aiStatusText =
           </button>
           {currentUser ? (
             <div style={{ position: "relative" }}>
+              {/* Account menu button: its pill shape, avatar, and blue surface define the signed-in state. */}
               <button
                 ref={accountButtonRef}
                 type="button"
@@ -1060,6 +1077,7 @@ const aiStatusText =
                       {currentUser.email}
                     </span>
                   </div>
+                  {/* History menu link: adjust its padding and text color to restyle this menu item. */}
                   <Link
                     href="/account"
                     role="menuitem"
@@ -1076,6 +1094,7 @@ const aiStatusText =
                     {language === "ar" ? "السجل" : "History"}
                   </Link>
                   {currentUser.role === "admin" && (
+                    {/* Admin menu link: this item is shown only to users with the admin role. */}
                     <Link
                       href="/admin"
                       role="menuitem"
@@ -1091,6 +1110,7 @@ const aiStatusText =
                       {language === "ar" ? "لوحة الإدارة" : "Admin Dashboard"}
                     </Link>
                   )}
+                  {/* Logout button: edit the red text color and spacing to change its visual priority. */}
                   <button
                     type="button"
                     onClick={logout}
@@ -1114,6 +1134,7 @@ const aiStatusText =
               )}
             </div>
           ) : (
+            {/* Login button: update the blue fill, radius, and shadow to restyle the main account action. */}
             <button
               type="button"
               onClick={() => setAuthOpen(true)}
@@ -1135,6 +1156,7 @@ const aiStatusText =
         </nav>
       </header>
 
+      {/* Hero section: change the heading size, text width, and spacing to adjust the first impression. */}
       <div
   className="factroot-hero"
   style={{
@@ -1174,6 +1196,7 @@ const aiStatusText =
 </div>
 
 
+      {/* Shared sign-in and registration dialog; its detailed appearance is styled in AuthModal.tsx. */}
       <AuthModal
         isOpen={authOpen}
         language={language}
@@ -1181,6 +1204,7 @@ const aiStatusText =
         onAuthenticated={setCurrentUser}
       />
 
+      {/* Verification panel: the white card, border radius, and shadow define the main input area. */}
       {/* =========================
           مربع التحقق
       ========================= */}
@@ -1205,6 +1229,7 @@ const aiStatusText =
       ? "الخبر أو الرابط المراد التحقق منه"
       : "News or link to verify"}
   </label>
+  {/* News input: adjust the field background, border, padding, and height to change the input design. */}
   <textarea
     id="news-input"
     disabled={imageReading}
@@ -1243,6 +1268,7 @@ const aiStatusText =
       gap: 8,
     }}
   >
+    {/* Image upload control: its button and preview panel are styled in the shared image input component. */}
     <ImageNewsInput
       disabled={loading || isListening}
       language={language}
@@ -1253,6 +1279,7 @@ const aiStatusText =
         setError("");
       }}
     />
+    {/* Voice input button: edit the circular size, active color, and microphone icon here. */}
     <button
   type="button"
   className="factroot-round-button"
@@ -1366,6 +1393,7 @@ const aiStatusText =
             marginTop: 18,
           }}
         >
+          {/* Page read-aloud button: change its purple surface, border, and text style here. */}
           <button
             type="button"
             onClick={isSpeaking ? stopSpeaking : readPageAloud}
@@ -1410,6 +1438,7 @@ const aiStatusText =
             marginTop: 25,
           }}
         >
+          {/* Main verification button: its width, height, blue fill, and shadow control the primary action. */}
           <button
             type="button"
             aria-label={
@@ -1457,6 +1486,7 @@ const aiStatusText =
         </div>
 
         {!currentUser && guestUsage && (
+          {/* Guest usage notice: these background and text colors distinguish remaining attempts from the limit. */}
           <div
             style={{
               marginTop: 18,
@@ -1478,6 +1508,7 @@ const aiStatusText =
           </div>
         )}
 
+      {/* Result area: edit the card background, border, and spacing to restyle the verification output. */}
       {/* =========================
           النتيجة
       ========================= */}
@@ -1506,6 +1537,7 @@ const aiStatusText =
           </h2>
 
           {result.url_safety && (
+            {/* URL safety panel: update the warning and safe-state colors without changing the verdict logic. */}
             <div
               role="status"
               aria-live="polite"
@@ -1557,6 +1589,7 @@ const aiStatusText =
           )}
 
           <div style={{ display: "flex", justifyContent: "flex-start", marginBottom: 16 }}>
+            {/* Result read-aloud button: keep this control visually consistent with the page guide button. */}
             <button
               type="button"
               onClick={isSpeaking ? stopSpeaking : readResultAloud}
@@ -1593,6 +1626,7 @@ const aiStatusText =
             <>
           {/* الحالة */}
 
+          {/* AI verdict banner: its background and text colors come from the verdict color tokens above. */}
           <div
             style={{
               padding: 20,
@@ -1608,6 +1642,7 @@ const aiStatusText =
             {aiStatusText}
           </div>
           {aiExplanation && (
+  {/* AI explanation card: edit its pale-blue surface, text color, and line spacing here. */}
   <div
     style={{
       padding: 18,
@@ -1635,6 +1670,7 @@ const aiStatusText =
           {/* أفضل مصدر */}
 
           {result.best_match ? (
+            {/* Official evidence card: this container groups the trusted account and matching post. */}
             <div
               style={{
                 background: "#F8FAFC",
@@ -1689,6 +1725,7 @@ const aiStatusText =
                 </p>
               )}
 
+              {/* Evidence text box: change the white surface, border, and padding to improve readability. */}
               <div
                 style={{
                   marginTop: 20,
@@ -1704,6 +1741,7 @@ const aiStatusText =
                 {result.best_match.text}
               </div>
 
+              {/* Source link: update its blue color and spacing to change the external-link appearance. */}
               <a
                 href={`https://x.com/i/status/${result.best_match.id}`}
                 target="_blank"
@@ -1937,6 +1975,7 @@ const aiStatusText =
       flexWrap: "wrap",
     }}
   >
+    {/* Benefit card: edit the card surface, shadow, radius, and hover movement as one design unit. */}
     <div
   onMouseEnter={(e) => {
     e.currentTarget.style.transform = "translateY(-8px)";
@@ -1971,6 +2010,7 @@ const aiStatusText =
       </p>
     </div>
 
+    {/* Second benefit card: keep its spacing and hover effects consistent with the first card. */}
     <div
   onMouseEnter={(e) => {
     e.currentTarget.style.transform = "translateY(-8px)";
@@ -2005,6 +2045,7 @@ const aiStatusText =
       </p>
     </div>
 
+    {/* Third benefit card: adjust the same card styles to keep the row visually balanced. */}
     <div
   onMouseEnter={(e) => {
     e.currentTarget.style.transform = "translateY(-8px)";
@@ -2040,6 +2081,7 @@ const aiStatusText =
     </div>
   </div>
 </div>
+{/* How it works section: edit the heading, subtitle, and three step cards below. */}
 {/* كيف يعمل؟ */}
 
 <div
@@ -2081,6 +2123,7 @@ const aiStatusText =
     }}
   >
 
+    {/* Step card: change its width, white surface, and hover shadow to restyle each step. */}
     <div
   onMouseEnter={(e) => {
     e.currentTarget.style.transform = "translateY(-8px)";
@@ -2113,6 +2156,7 @@ const aiStatusText =
       </p>
     </div>
 
+    {/* Second step card: use the same visual settings as the other step cards. */}
     <div
   onMouseEnter={(e) => {
     e.currentTarget.style.transform = "translateY(-8px)";
@@ -2145,6 +2189,7 @@ const aiStatusText =
       </p>
     </div>
 
+    {/* Third step card: keep the card dimensions and hover motion consistent. */}
     <div
   onMouseEnter={(e) => {
     e.currentTarget.style.transform = "translateY(-8px)";
@@ -2182,6 +2227,7 @@ const aiStatusText =
 
 
 
+{/* About section: change the white card background, padding, and typography in this block. */}
 {/* ================= من نحن ================= */}
 <div
 
@@ -2270,6 +2316,7 @@ const aiStatusText =
   </p>
 
 </div>
+{/* Footer: edit the navy background, white text, and spacing to restyle the bottom area. */}
 {/* ================= Footer ================= */}
 
 <footer
@@ -2312,6 +2359,7 @@ const aiStatusText =
 
   >
 
+    {/* Footer brand mark: change the icon, title size, and text color here. */}
     {/* اللوقو */}
 
     <div>
@@ -2401,6 +2449,7 @@ const aiStatusText =
           زر الرجوع للأعلى
       ========================= */}
 
+      {/* Back-to-top button: change its fixed position, circular size, and blue background here. */}
       {showTopButton && (
         <button
           aria-label="العودة إلى أعلى الصفحة"
