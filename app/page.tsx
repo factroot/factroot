@@ -84,9 +84,12 @@ type SpeechRecognitionLike = {
 type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
 
 export default function Home() {
+  // THEME CONTROL: The darkMode state selects the light or dark appearance. Theme colors are defined in this file and in app/globals.css.
   const [darkMode, setDarkMode] = useState(false);
+  // LANGUAGE CONTROL: To add or remove a language, update this type, the saved-language check below, changeLanguage(), the language buttons, and every translated label in this component.
   const [language, setLanguage] = useState<"ar" | "en">("ar");
 
+  // Load the user's saved theme and language preferences when the home page opens.
   useEffect(() => {
     let savedDarkMode = false;
     let savedLanguage: "ar" | "en" = "ar";
@@ -116,6 +119,7 @@ export default function Home() {
       savedLanguage === "ar" ? "rtl" : "ltr";
   }, []);
 
+  // THEME BEHAVIOR: This function changes the active theme, updates the document class, and saves the choice. The matching dark colors are in app/globals.css.
   function setTheme(mode: "dark" | "light") {
     const isDark = mode === "dark";
 
@@ -134,6 +138,7 @@ export default function Home() {
     } catch {}
   }
 
+  // LANGUAGE BEHAVIOR: This updates the displayed language, page direction (RTL/LTR), and saved preference. Keep the language buttons and translated text in sync when editing supported languages.
   function changeLanguage(newLanguage: "ar" | "en") {
     setLanguage(newLanguage);
 
@@ -594,6 +599,7 @@ const aiStatusText =
           )
         `,
         padding: "50px 20px",
+        // PAGE FONT: Change this fontFamily value to update the main page typography.
         fontFamily: "Arial, sans-serif",
         position: "relative",
         overflowX: "clip",
@@ -898,6 +904,7 @@ const aiStatusText =
       boxSizing: "border-box",
     }}
   >
+    {/* Arabic language button: change its label, selected background, border, or text color here. */}
     <button
       type="button"
       onClick={() => changeLanguage("ar")}
@@ -934,6 +941,7 @@ const aiStatusText =
       AR
     </button>
 
+    {/* English language button: change its label, selected background, border, or text color here. */}
     <button
       type="button"
      onClick={() => changeLanguage("en")}

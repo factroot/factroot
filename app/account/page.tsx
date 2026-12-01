@@ -17,9 +17,12 @@ export default function AccountPage() {
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  // ACCOUNT THEME CONTROL: Selects the light or dark color palette used on the history page.
   const [darkMode, setDarkMode] = useState(false);
+  // ACCOUNT LANGUAGE CONTROL: To add or remove a language, update this type, the saved-language check, changeLanguage(), both copy dictionaries, and the language buttons below.
   const [language, setLanguage] = useState<"ar" | "en">("ar");
 
+  // Restore the user's saved theme and language preferences before showing the history page.
   useEffect(() => {
     let savedDarkMode = false;
     let savedLanguage: "ar" | "en" = "ar";
@@ -65,6 +68,7 @@ export default function AccountPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  // THEME BEHAVIOR: Updates the page theme class and stores the user's light/dark selection.
   function setTheme(mode: "dark" | "light") {
     const isDark = mode === "dark";
     setDarkMode(isDark);
@@ -75,6 +79,7 @@ export default function AccountPage() {
     } catch {}
   }
 
+  // LANGUAGE BEHAVIOR: Updates translated labels, RTL/LTR direction, and the saved language preference.
   function changeLanguage(newLanguage: "ar" | "en") {
     setLanguage(newLanguage);
     document.documentElement.lang = newLanguage;
@@ -85,6 +90,7 @@ export default function AccountPage() {
     } catch {}
   }
 
+  // ACCOUNT TRANSLATIONS: Keep the keys in the Arabic and English objects aligned. Add or remove matching labels here when changing supported languages.
   const copy =
     language === "ar"
       ? {
@@ -132,7 +138,7 @@ export default function AccountPage() {
     return translations[status] || status;
   }
 
-  // Page color palette: edit these values to restyle the history page in light and dark mode.
+  // ACCOUNT COLOR PALETTE: Edit these light/dark values to change the page background, cards, borders, headings, body text, links, and shadows.
   const colors = darkMode
     ? {
         page: "radial-gradient(circle at 15% 20%, rgba(37,99,235,.12), transparent 350px), linear-gradient(180deg,#0F172A 0%,#132039 100%)",
@@ -171,6 +177,7 @@ export default function AccountPage() {
         padding: "32px 20px 70px",
         background: colors.page,
         color: colors.text,
+        // ACCOUNT FONT: Change this value to update the history page typography.
         fontFamily: "Arial, sans-serif",
         transition: "background .25s ease, color .25s ease",
       }}

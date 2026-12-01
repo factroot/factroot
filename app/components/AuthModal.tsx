@@ -13,6 +13,7 @@ type Props = {
   isOpen: boolean;
   onClose: () => void;
   onAuthenticated: (user: AuthUser) => void;
+  // AUTH LANGUAGES: Keep this type aligned with the language state and both translation objects below when adding or removing a language.
   language: "ar" | "en";
 };
 
@@ -35,6 +36,7 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
 
+  // AUTH TRANSLATIONS: The Arabic and English objects contain every label and message used by login, registration, OTP, and password reset. Add matching keys to both objects for new text.
   const copy = language === "ar"
     ? {
         close: "إغلاق نافذة الحساب",
@@ -391,6 +393,7 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
         {(mode === "login" || mode === "register") && (
           <div role="tablist" aria-label={language === "ar" ? "نوع عملية الحساب" : "Account action"} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, padding: 5, marginBottom: 24, borderRadius: 13, background: "#EFF5FF" }}>
             {(["login", "register"] as const).map((item) => (
+              {/* Login/register tabs: edit the active tab background, text color, radius, and shadow here. */}
               <button
                 key={item}
                 type="button"

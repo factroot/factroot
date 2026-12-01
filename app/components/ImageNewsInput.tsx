@@ -7,6 +7,7 @@ type Props = {
   disabled: boolean;
   onText: (text: string) => void;
   onBusy: (busy: boolean) => void;
+  // IMAGE INPUT LANGUAGES: Keep this type and the Arabic/English labels in this component aligned when adding or removing a language.
   language: "ar" | "en";
 };
 export default function ImageNewsInput({
@@ -15,6 +16,7 @@ export default function ImageNewsInput({
   onBusy,
   language,
 }: Props) {
+  // IMAGE INPUT DESIGN: The upload button, camera icon, preview image, progress bar, and cancel button are styled in the JSX below. The active component is imported by app/page.tsx.
   // Image input state: these values control the preview, progress message, and upload feedback.
   const [preview, setPreview] = useState("");
   const [busy, setBusy] = useState(false);

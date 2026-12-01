@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-// Main font configuration: update the font family or subsets here to change the site's typography.
+// SITE FONT LOADING: Change the Geist family or subsets here when using these loaded font variables. The current visible body font is set in app/globals.css.
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -25,7 +25,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Root layout: wraps every page and provides the shared document direction and font classes.
+  // ROOT LAYOUT: Wraps every page. The language and direction defaults are changed at runtime by the page language controls; shared font classes are attached here.
   return (
     <html
       lang="ar"

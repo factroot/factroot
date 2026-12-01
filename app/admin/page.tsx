@@ -49,10 +49,13 @@ export default function AdminPage() {
   const [sourceAccount, setSourceAccount] = useState("");
   const [addingSource, setAddingSource] = useState(false);
 
+  // ADMIN LANGUAGE CONTROL: To add or remove a language, update this type, the saved-language check, changeLanguage(), the t translations below, and the language buttons in the header.
   const [language, setLanguage] = useState<"ar" | "en">("ar");
+  // ADMIN THEME CONTROL: This state selects the palette used throughout the dashboard.
   const [darkMode, setDarkMode] = useState(false);
   const isArabic = language === "ar";
 
+  // Restore the shared language and dark/light preferences saved by the main page.
   useEffect(() => {
     let savedLanguage: "ar" | "en" = "ar";
     let savedDarkMode = false;
@@ -71,6 +74,7 @@ export default function AdminPage() {
     document.documentElement.classList.toggle("factroot-dark", savedDarkMode);
   }, []);
 
+  // LANGUAGE BEHAVIOR: Updates dashboard text, document direction, and the saved site-language preference.
   function changeLanguage(nextLanguage: "ar" | "en") {
     setLanguage(nextLanguage);
     document.documentElement.lang = nextLanguage;
@@ -80,6 +84,7 @@ export default function AdminPage() {
     } catch {}
   }
 
+  // THEME BEHAVIOR: Switches the dashboard palette and saves the selected light/dark mode.
   function changeTheme(nextDarkMode: boolean) {
     setDarkMode(nextDarkMode);
     document.documentElement.classList.toggle("factroot-dark", nextDarkMode);
@@ -88,6 +93,7 @@ export default function AdminPage() {
     } catch {}
   }
 
+  // ADMIN TRANSLATIONS: Keep the Arabic and English labels in this object aligned. Add a matching key in both language values when adding a new dashboard label.
   const t = {
     dashboard: isArabic ? "لوحة الإدارة" : "Admin Dashboard",
     site: isArabic ? "الموقع" : "Website",
@@ -343,7 +349,7 @@ export default function AdminPage() {
     window.location.href = "/";
   }
 
-  // Admin color palette: change these tokens to update every dashboard surface in both themes.
+  // ADMIN COLOR PALETTE: Edit these light/dark tokens to recolor the dashboard background, cards, borders, text, inputs, buttons, and links in one place.
   const palette = darkMode
     ? {
         page: "#0B1220", card: "#111C2E", border: "#293A53", text: "#E5EDF8",
@@ -393,7 +399,8 @@ export default function AdminPage() {
   // Access-denied view: this fallback uses the same dashboard palette and simple centered card layout.
   if (accessDenied) {
     return (
-      <main dir={isArabic ? "rtl" : "ltr"} style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: palette.page, padding: 20, fontFamily: "Arial, sans-serif" }}>
+      <main dir={isArabic ? "rtl" : "ltr"} style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: palette.page, padding: 20, /* ADMIN FONT: Change this value to update the dashboard font. */
+        fontFamily: "Arial, sans-serif" }}>
         {/* Access-denied page background and alignment: edit the canvas and card placement here. */}
         <section style={{ ...cardStyle, maxWidth: 520, textAlign: "center", padding: 40 }}>
           {/* Access-denied controls: these buttons let the visitor change language and theme on this screen. */}
@@ -419,7 +426,8 @@ export default function AdminPage() {
 
   // Main dashboard layout: the page background, text color, and content spacing are set below.
   return (
-    <main dir={isArabic ? "rtl" : "ltr"} style={{ minHeight: "100vh", padding: "28px 20px 60px", background: palette.page, color: palette.text, fontFamily: "Arial, sans-serif", transition: "background .2s,color .2s" }}>
+    <main dir={isArabic ? "rtl" : "ltr"} style={{ minHeight: "100vh", padding: "28px 20px 60px", background: palette.page, color: palette.text, /* ADMIN FONT: Change this value to update the dashboard font. */
+        fontFamily: "Arial, sans-serif", transition: "background .2s,color .2s" }}>
       {/* Dashboard canvas: edit the page background, outer padding, and default text color here. */}
       {/* Dashboard header: contains the brand, language and theme controls, admin greeting, and navigation. */}
       <header style={{ maxWidth: 1150, margin: "0 auto 28px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 20, flexWrap: "wrap" }}>

@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
-/* Global color tokens: change these values to update the default page colors. */
+/* GLOBAL LIGHT PALETTE: Change these tokens to update the default document background and text colors. Page-specific colors are configured in each page component. */
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
-/* Tailwind theme mapping: these tokens connect the global colors and fonts to utility classes. */
+/* FONT TOKENS: These variables connect Geist fonts and global colors to Tailwind utility classes. The body font-family below currently sets the visible default font. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -22,7 +22,7 @@
   }
 }
 
-/* Base document style: controls the default background, text color, and font family. */
+/* GLOBAL FONT AND BASE COLORS: Change font-family here to change the default site font. Update background and color for the default document surface and text. */
 body {
   background: var(--background);
   color: var(--foreground);
@@ -165,7 +165,7 @@ select:focus-visible,
   }
 }
 
-/* Dark theme overrides: update these colors to restyle the home page in dark mode. */
+/* DARK THEME PALETTE: Change the colors in this section to restyle dark mode. The theme buttons add or remove the factroot-dark class on the html element. */
 /* الوضع الداكن */
 html.factroot-dark {
   color-scheme: dark;
