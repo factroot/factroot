@@ -327,7 +327,6 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
 
   // The modal layout below controls the overlay, dialog card, and form spacing.
   return (
-    {/* Modal backdrop: change its color and blur to adjust the layer behind the account dialog. */}
     <div
       ref={dialogRef}
       lang={language}
@@ -348,6 +347,7 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
         backdropFilter: "blur(4px)",
       }}
     >
+      {/* Modal backdrop: change its color and blur to adjust the layer behind the account dialog. */}
       {/* Dialog card: edit the width, surface, corner radius, shadow, and inner padding here. */}
       <section
         dir={language === "ar" ? "rtl" : "ltr"}
@@ -391,7 +391,6 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
         {(mode === "login" || mode === "register") && (
           <div role="tablist" aria-label={language === "ar" ? "نوع عملية الحساب" : "Account action"} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, padding: 5, marginBottom: 24, borderRadius: 13, background: "#EFF5FF" }}>
             {(["login", "register"] as const).map((item) => (
-              {/* Account mode tab: the selected tab uses a white surface and a subtle shadow. */}
               <button
                 key={item}
                 type="button"
@@ -411,6 +410,7 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
                   boxShadow: mode === item ? "0 2px 8px rgba(15,23,42,.08)" : "none",
                 }}
               >
+                {/* Account mode tab: the selected tab uses a white surface and a subtle shadow. */}
                 {item === "login" ? copy.login : copy.register}
               </button>
             ))}
@@ -452,7 +452,6 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
           )}
 
           {/* One-time code field: centered digits and letter spacing make the six-digit code easier to read. */}
-          {/* Resend-code action: keep its link style consistent with the other secondary actions. */}
           {mode === "verify" && (
             <label style={{ display: "grid", gap: 7, color: "#334155", fontWeight: 700 }}>
               {copy.code}
@@ -496,6 +495,7 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
           )}
           {mode === "verify" && (
             <button type="button" onClick={startPasswordRecovery} style={{ justifySelf: "center", border: 0, background: "transparent", color: "#1761F5", fontWeight: 700, cursor: "pointer", padding: 4 }}>
+              {/* Resend-code action: keep its link style consistent with the other secondary actions. */}
               {copy.resendCode}
             </button>
           )}
