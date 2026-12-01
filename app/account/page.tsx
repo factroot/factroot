@@ -163,7 +163,6 @@ export default function AccountPage() {
 
   // The layout below controls the history page background, text color, and outer spacing.
   return (
-    {/* History page canvas: adjust the page background, padding, and base text style here. */}
     <main
       lang={language}
       dir={language === "ar" ? "rtl" : "ltr"}
@@ -176,6 +175,7 @@ export default function AccountPage() {
         transition: "background .25s ease, color .25s ease",
       }}
     >
+      {/* History page canvas: adjust the page background, padding, and base text style here. */}
       {/* Page header: contains the brand logo, display settings, and the link back to the home page. */}
       <header
         style={{
@@ -465,7 +465,6 @@ export default function AccountPage() {
         {/* Verification history list: edit the grid gap to change the space between records. */}
         <div style={{ display: "grid", gap: 16 }}>
           {history.map((item) => (
-            {/* History item card: update its background, border, radius, and shadow for each record. */}
             <article
               key={item.id}
               style={{
@@ -479,6 +478,7 @@ export default function AccountPage() {
                 transition: "background .25s ease, border-color .25s ease",
               }}
             >
+              {/* History item card: update its background, border, radius, and shadow for each record. */}
               {/* Record metadata row: status and date stay on opposite sides when space allows. */}
               <div
                 style={{
@@ -512,7 +512,6 @@ export default function AccountPage() {
               </p>
 
               {item.best_match && (
-                {/* Best-match row: the top border separates the source details from the news text. */}
                 <div
                   style={{
                     paddingTop: 12,
@@ -521,6 +520,7 @@ export default function AccountPage() {
                     fontWeight: 700,
                   }}
                 >
+                  {/* Best-match row: the top border separates the source details from the news text. */}
                   {copy.bestMatch} {item.best_match.account}
                   {typeof item.best_match.match_score === "number"
                     ? " — " + item.best_match.match_score + "%"
