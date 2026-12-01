@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
+/* Global color tokens: change these values to update the default page colors. */
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
+/* Tailwind theme mapping: these tokens connect the global colors and fonts to utility classes. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -12,6 +14,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Browser color preference fallback for pages that do not set a FactRoot theme manually. */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -19,12 +22,14 @@
   }
 }
 
+/* Base document style: controls the default background, text color, and font family. */
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Keyboard focus style: edit the outline color and width to change visible focus feedback. */
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
@@ -35,6 +40,7 @@ select:focus-visible,
   outline-offset: 3px;
 }
 
+/* Accessibility skip link: its position and transform keep it hidden until keyboard focus. */
 .factroot-skip-link {
   position: fixed;
   top: 12px;
@@ -54,6 +60,7 @@ select:focus-visible,
   transform: translateY(0);
 }
 
+/* Visually hidden text: remains available to assistive technology without taking visual space. */
 .factroot-visually-hidden {
   position: absolute !important;
   width: 1px !important;
@@ -66,6 +73,7 @@ select:focus-visible,
   border: 0 !important;
 }
 
+/* Home page component styles: shared selectors and mobile rules for the main page. */
 /* Responsive adaptations for the imported FactRoot design. */
 .factroot-home { color: #171717; }
 .factroot-header > div { direction: ltr; }
@@ -84,6 +92,7 @@ select:focus-visible,
   .factroot-home #about { padding: 28px 20px !important; }
   .factroot-result { padding: 16px !important; overflow-wrap: anywhere; }
 }
+/* Round-button tooltip: edit its dark background, label size, and position. */
 .factroot-button-tooltip {
   position: absolute;
   bottom: calc(100% + 13px);
@@ -104,6 +113,7 @@ select:focus-visible,
   z-index: 30;
 }
 
+/* Tooltip pointer: the border colors create the small arrow below the label. */
 .factroot-button-tooltip::after {
   content: "";
   position: absolute;
@@ -119,6 +129,7 @@ select:focus-visible,
   opacity: 1;
   visibility: visible;
 }
+/* Theme toggle button: reusable appearance for a compact theme control. */
 /* زر التبديل */
 .factroot-mode-button {
   display: inline-flex;
@@ -142,6 +153,7 @@ select:focus-visible,
   outline-offset: 3px;
 }
 
+/* Reduced motion: limits animations and transitions for users who prefer less movement. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -153,6 +165,7 @@ select:focus-visible,
   }
 }
 
+/* Dark theme overrides: update these colors to restyle the home page in dark mode. */
 /* الوضع الداكن */
 html.factroot-dark {
   color-scheme: dark;
@@ -185,6 +198,7 @@ html.factroot-dark .factroot-home #about {
 }
 
 /* البطاقات البيضاء */
+/* Dark-mode card surfaces: replace white inline backgrounds with the shared dark card color. */
 html.factroot-dark .factroot-home div[style*="background: #fff" i],
 html.factroot-dark .factroot-home div[style*="background:#fff" i],
 html.factroot-dark .factroot-home div[style*="background: rgb(255, 255, 255)"],
@@ -194,6 +208,7 @@ html.factroot-dark .factroot-home div[style*="background: rgb(248, 250, 252)"] {
   background: #1c2a40 !important;
 }
 
+/* Dark-mode headings: keep titles bright enough to stand out from dark surfaces. */
 /* العناوين */
 html.factroot-dark .factroot-header h1,
 html.factroot-dark .factroot-hero h1,
@@ -206,6 +221,7 @@ html.factroot-dark .factroot-home h4 {
   color: #bfdbfe !important;
 }
 
+/* Dark-mode body copy: adjust contrast and readability for paragraph text. */
 /* النصوص الأساسية */
 html.factroot-dark .factroot-header p,
 html.factroot-dark .factroot-hero p,
@@ -215,6 +231,7 @@ html.factroot-dark .factroot-result p {
   color: #cbd5e1 !important;
 }
 
+/* Dark-mode muted copy: update these selectors when inline text colors change. */
 /* النصوص الرمادية داخل البطاقات */
 html.factroot-dark .factroot-home [style*="color: #6b7280" i],
 html.factroot-dark .factroot-home [style*="color:#6b7280" i],
@@ -225,6 +242,7 @@ html.factroot-dark .factroot-home [style*="color: rgb(55, 65, 81)"] {
   color: #cbd5e1 !important;
 }
 
+/* Dark-mode news input: controls the textarea surface, border, text, and placeholder colors. */
 /* مربع الخبر */
 html.factroot-dark .factroot-home textarea {
   background: #111c2e !important;
@@ -236,11 +254,13 @@ html.factroot-dark .factroot-home textarea::placeholder {
   color: #94a3b8;
 }
 
+/* Dark-mode navigation text: keeps the header readable on the dark surface. */
 /* روابط الشريط العلوي */
 html.factroot-dark .factroot-nav > span {
   color: #e2e8f0;
 }
 
+/* Dark-mode theme toggle: update the reusable theme button colors here. */
 /* زر الوضع */
 html.factroot-dark .factroot-mode-button {
   background: #20334f;
@@ -248,6 +268,7 @@ html.factroot-dark .factroot-mode-button {
   color: #bfdbfe;
 }
 
+/* Dark-mode upload and voice buttons: shared styling for the circular input controls. */
 /* دائرتا الصورة والمايك */
 html.factroot-dark .factroot-round-button {
   background: #20334f !important;
@@ -255,8 +276,10 @@ html.factroot-dark .factroot-round-button {
   color: #93c5fd !important;
 }
 
+/* Tablet layout: adjust header, navigation, hero, and content spacing for medium screens. */
 /* FACTROOT RESPONSIVE PHASE 1 */
 
+/* Tablet breakpoint: styles in this range keep the layout balanced on tablets and small laptops. */
 /* Tablets: 701px to 1024px */
 @media (min-width: 701px) and (max-width: 1024px) {
   .factroot-home {
@@ -298,6 +321,7 @@ html.factroot-dark .factroot-round-button {
   }
 }
 
+/* Phone breakpoint: reduce page padding and scale the main content for narrow screens. */
 /* Phones: 700px and below */
 @media (max-width: 700px) {
   .factroot-home {
@@ -400,6 +424,7 @@ html.factroot-dark .factroot-round-button {
   }
 }
 
+/* Header-specific responsive rules: fine-tune logo and navigation alignment on phones. */
 /* FACTROOT HEADER RESPONSIVE FIX */
 
 @media (max-width: 700px) {
@@ -413,6 +438,7 @@ html.factroot-dark .factroot-round-button {
     gap: 8px 10px !important;
   }
 
+  /* Mobile brand group: controls the logo size and space reserved for the FactRoot name. */
   /* Logo and brand */
   .factroot-home .factroot-header > div:first-child {
     flex: 0 0 48% !important;
@@ -447,6 +473,7 @@ html.factroot-dark .factroot-round-button {
     line-height: 1.4 !important;
   }
 
+  /* Mobile settings controls: scale and position the theme and language switchers. */
   /* Theme and language controls */
   .factroot-home .factroot-nav > div:first-child {
     top: 10px !important;
@@ -455,6 +482,7 @@ html.factroot-dark .factroot-round-button {
     transform-origin: top right !important;
   }
 
+  /* Mobile navigation: keep the links in a wrapped horizontal row. */
   /* Navigation stays horizontal */
   .factroot-home .factroot-nav {
     flex: 0 0 100% !important;
@@ -481,6 +509,7 @@ html.factroot-dark .factroot-round-button {
   }
 }
 
+/* Extra-small phone layout: final size adjustments for screens below 360px. */
 /* Very small phones */
 @media (max-width: 360px) {
   .factroot-home .factroot-header > div:first-child {

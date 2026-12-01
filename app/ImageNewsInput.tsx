@@ -14,12 +14,14 @@ export default function ImageNewsInput({
   onText,
   onBusy,
 }: Props) {
+  // Image input state: these values control the preview, progress, and feedback messages.
   const [preview, setPreview] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [progress, setProgress] = useState(0);
 
+  // Keep references to the file input, OCR worker, preview URL, and active processing job.
   const inputRef = useRef<HTMLInputElement>(null);
   const workerRef = useRef<Worker | null>(null);
   const imageUrl = useRef("");
@@ -33,6 +35,7 @@ export default function ImageNewsInput({
     };
   }, []);
 
+  // Clear the preview and stop the current image-reading task when the user cancels it.
   function removeImage() {
     job.current++;
     const worker = workerRef.current;
@@ -51,17 +54,20 @@ export default function ImageNewsInput({
     if (inputRef.current) inputRef.current.value = "";
   }
 
+  // Check the selected file and extract its text before sending it to the parent component.
   async function readImage(file: File) {
     if (busy || disabled) return;
 
     setError("");
 
+    // Accept only the image formats supported by this upload component.
     if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
       setError("اختر صورة PNG أو JPG أو WEBP.");
       if (inputRef.current) inputRef.current.value = "";
       return;
     }
 
+    // Limit file size to reduce browser memory use during image processing.
     if (file.size > 10 * 1024 * 1024) {
       setError("حجم الصورة يجب ألا يتجاوز 10 ميجابايت.");
       if (inputRef.current) inputRef.current.value = "";
@@ -92,11 +98,13 @@ export default function ImageNewsInput({
         throw new Error("large-image");
       }
 
+      // Resize large images before OCR to improve browser performance.
       const scale = Math.min(
         1,
         2400 / Math.max(image.naturalWidth, image.naturalHeight)
       );
 
+      // Canvas creates a clean image that can be passed to the OCR worker.
       const canvas = document.createElement("canvas");
       canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
       canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
@@ -108,10 +116,12 @@ export default function ImageNewsInput({
       context.fillRect(0, 0, canvas.width, canvas.height);
       context.drawImage(image, 0, 0, canvas.width, canvas.height);
 
+      // Load the OCR library only when an image is selected.
       const { createWorker } = await import("tesseract.js");
 
       if (currentJob !== job.current) return;
 
+      // The OCR worker is configured to recognize Arabic and English text.
       worker = await createWorker(["ara", "eng"], 1, {
         logger: (event) => {
           if (currentJob !== job.current) return;
@@ -162,8 +172,10 @@ export default function ImageNewsInput({
     }
   }
 
+  // The upload button and its preview panel share this positioned container.
   return (
     <div style={{ position: "relative" }}>
+      {/* Hidden file input: the round upload button opens this field. */}
       <input
         ref={inputRef}
         type="file"
@@ -176,6 +188,7 @@ export default function ImageNewsInput({
         }}
       />
 
+      {/* Upload button: edit its circular size, pale-blue background, border, and icon here. */}
       <button
         type="button"
         onClick={() => inputRef.current?.click()}
@@ -196,6 +209,7 @@ export default function ImageNewsInput({
           opacity: busy || disabled ? 0.6 : 1,
         }}
       >
+        {/* Image icon: adjust its width, height, or stroke to change its visual weight. */}
         <svg
           width="20"
           height="20"
@@ -213,6 +227,7 @@ export default function ImageNewsInput({
         </svg>
       </button>
 
+      {/* Preview panel: edit its position, width, white background, border, and shadow here. */}
       {(preview || message || error) && (
         <div
           style={{
@@ -232,6 +247,7 @@ export default function ImageNewsInput({
             lineHeight: 1.7,
           }}
         >
+          {/* Image preview: object-fit keeps the selected image visible without cropping it. */}
           {preview && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -246,6 +262,7 @@ export default function ImageNewsInput({
             />
           )}
 
+          {/* OCR progress bar: adjust its width and spacing to change the progress display. */}
           {busy && (
             <progress
               value={progress}
@@ -259,12 +276,14 @@ export default function ImageNewsInput({
             {message}
           </p>
 
+          {/* Error message: the red text color highlights an upload or OCR problem. */}
           {error && (
             <p role="alert" style={{ color: "#B91C1C" }}>
               {error}
             </p>
           )}
 
+          {/* Close preview button: update its padding, blue surface, and border here. */}
           <button
             type="button"
             onClick={removeImage}

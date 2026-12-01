@@ -132,6 +132,7 @@ export default function AccountPage() {
     return translations[status] || status;
   }
 
+  // Page color palette: edit these values to restyle the history page in light and dark mode.
   const colors = darkMode
     ? {
         page: "radial-gradient(circle at 15% 20%, rgba(37,99,235,.12), transparent 350px), linear-gradient(180deg,#0F172A 0%,#132039 100%)",
@@ -160,6 +161,7 @@ export default function AccountPage() {
         shadow: "0 8px 24px rgba(15,23,42,.08)",
       };
 
+  // The layout below controls the history page background, text color, and outer spacing.
   return (
     <main
       lang={language}
@@ -173,6 +175,8 @@ export default function AccountPage() {
         transition: "background .25s ease, color .25s ease",
       }}
     >
+      {/* History page canvas: adjust the page background, padding, and base text style here. */}
+      {/* Page header: contains the brand logo, display settings, and the link back to the home page. */}
       <header
         style={{
           maxWidth: 1000,
@@ -185,6 +189,7 @@ export default function AccountPage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          {/* Brand logo: update its width and height to change the logo size in the header. */}
           <img src="/logo.png" width={58} height={58} alt="FactRoot logo" />
           <strong style={{ fontSize: 27, color: colors.brand }}>
             Fact<span style={{ color: colors.blue }}>Root</span>
@@ -200,6 +205,7 @@ export default function AccountPage() {
             gap: 14,
           }}
         >
+          {/* Display settings group: the controls below change the page theme and language. */}
           <div
             aria-label="Display and language settings"
             style={{
@@ -211,6 +217,7 @@ export default function AccountPage() {
               transformOrigin: "center",
             }}
           >
+            {/* Theme switcher: update the container surface, border, and spacing here. */}
             <div
               style={{
                 width: 118,
@@ -224,6 +231,7 @@ export default function AccountPage() {
                 boxSizing: "border-box",
               }}
             >
+              {/* Dark mode button: edit its active background, icon color, and shadow here. */}
               <button
                 type="button"
                 onClick={() => setTheme("dark")}
@@ -252,6 +260,7 @@ export default function AccountPage() {
                 ☾
               </button>
 
+              {/* Light mode button: edit its active background, icon color, and shadow here. */}
               <button
                 type="button"
                 onClick={() => setTheme("light")}
@@ -287,6 +296,7 @@ export default function AccountPage() {
               }}
             />
 
+            {/* Language switcher: the selected language is highlighted by its border and background. */}
             <div
               style={{
                 height: 50,
@@ -300,6 +310,7 @@ export default function AccountPage() {
                 boxSizing: "border-box",
               }}
             >
+              {/* Arabic language button: change its selected-state colors and circular shape here. */}
               <button
                 type="button"
                 onClick={() => changeLanguage("ar")}
@@ -335,6 +346,7 @@ export default function AccountPage() {
                 AR
               </button>
 
+              {/* English language button: keep its active style consistent with the Arabic control. */}
               <button
                 type="button"
                 onClick={() => changeLanguage("en")}
@@ -367,6 +379,7 @@ export default function AccountPage() {
             </div>
           </div>
 
+          {/* Home link: change its blue text color and weight to restyle this navigation action. */}
           <Link
             href="/"
             style={{
@@ -381,7 +394,9 @@ export default function AccountPage() {
         </div>
       </header>
 
+      {/* History content area: this width keeps the cards readable on wide screens. */}
       <section style={{ maxWidth: 1000, margin: "0 auto" }}>
+        {/* History heading card: edit the surface, border, radius, and shadow through the color palette. */}
         <div
           style={{
             background: colors.card,
@@ -403,6 +418,7 @@ export default function AccountPage() {
           )}
         </div>
 
+        {/* Loading state: adjust the centered message spacing and muted text color here. */}
         {loading && (
           <div
             role="status"
@@ -413,6 +429,7 @@ export default function AccountPage() {
           </div>
         )}
 
+        {/* Error state: the red panel makes loading problems easy to notice. */}
         {error && (
           <div
             role="alert"
@@ -428,6 +445,7 @@ export default function AccountPage() {
           </div>
         )}
 
+        {/* Empty state: this card appears when the account has no saved verification records. */}
         {!loading && !error && history.length === 0 && (
           <div
             style={{
@@ -444,6 +462,7 @@ export default function AccountPage() {
           </div>
         )}
 
+        {/* Verification history list: edit the grid gap to change the space between records. */}
         <div style={{ display: "grid", gap: 16 }}>
           {history.map((item) => (
             <article
@@ -459,6 +478,8 @@ export default function AccountPage() {
                 transition: "background .25s ease, border-color .25s ease",
               }}
             >
+              {/* History item card: update its background, border, radius, and shadow for each record. */}
+              {/* Record metadata row: status and date stay on opposite sides when space allows. */}
               <div
                 style={{
                   display: "flex",
@@ -478,6 +499,7 @@ export default function AccountPage() {
                 </time>
               </div>
 
+              {/* Submitted news text: adjust line height and wrapping for long news or URLs. */}
               <p
                 style={{
                   margin: "0 0 12px",
@@ -498,6 +520,7 @@ export default function AccountPage() {
                     fontWeight: 700,
                   }}
                 >
+                  {/* Best-match row: the top border separates the source details from the news text. */}
                   {copy.bestMatch} {item.best_match.account}
                   {typeof item.best_match.match_score === "number"
                     ? " — " + item.best_match.match_score + "%"

@@ -295,6 +295,7 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
     }
   }
 
+  // Shared form field style: edit the background, border, radius, padding, and text size for all inputs.
   const fieldStyle = {
     width: "100%",
     boxSizing: "border-box" as const,
@@ -324,6 +325,7 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
     : mode === "verify" ? copy.verifyCode
     : copy.changePassword;
 
+  // The modal layout below controls the overlay, dialog card, and form spacing.
   return (
     <div
       ref={dialogRef}
@@ -345,6 +347,8 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
         backdropFilter: "blur(4px)",
       }}
     >
+      {/* Modal backdrop: change its color and blur to adjust the layer behind the account dialog. */}
+      {/* Dialog card: edit the width, surface, corner radius, shadow, and inner padding here. */}
       <section
         dir={language === "ar" ? "rtl" : "ltr"}
         style={{
@@ -359,6 +363,7 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
           position: "relative",
         }}
       >
+        {/* Close button: update its position, icon size, and muted color here. */}
         <button
           type="button"
           onClick={onClose}
@@ -368,7 +373,9 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
           ×
         </button>
 
+        {/* Account brand: adjust the logo dimensions and title size to change the dialog header. */}
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          {/* Dialog logo: change width and height to resize the brand mark. */}
           <img src="/logo.png" width={54} height={54} alt="" />
           <strong style={{ fontSize: 25, color: "#111827" }}>FactRoot</strong>
         </div>
@@ -380,6 +387,7 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
           {description}
         </p>
 
+        {/* Login and registration tabs: edit the tab container and selected button styles below. */}
         {(mode === "login" || mode === "register") && (
           <div role="tablist" aria-label={language === "ar" ? "نوع عملية الحساب" : "Account action"} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, padding: 5, marginBottom: 24, borderRadius: 13, background: "#EFF5FF" }}>
             {(["login", "register"] as const).map((item) => (
@@ -402,13 +410,16 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
                   boxShadow: mode === item ? "0 2px 8px rgba(15,23,42,.08)" : "none",
                 }}
               >
+                {/* Account mode tab: the selected tab uses a white surface and a subtle shadow. */}
                 {item === "login" ? copy.login : copy.register}
               </button>
             ))}
           </div>
         )}
 
+        {/* Account form: change the gap to control the space between fields and actions. */}
         <form id="auth-form" aria-busy={loading} onSubmit={submit} style={{ display: "grid", gap: 17 }}>
+          {/* Name field: its label and shared input style control the registration form appearance. */}
           {mode === "register" && (
             <label style={{ display: "grid", gap: 7, color: "#334155", fontWeight: 700 }}>
               {copy.name}
@@ -416,6 +427,7 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
             </label>
           )}
 
+          {/* Email field: the read-only style is applied during the email verification step. */}
           {mode !== "reset" && (
             <label style={{ display: "grid", gap: 7, color: "#334155", fontWeight: 700 }}>
               {copy.email}
@@ -423,6 +435,7 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
             </label>
           )}
 
+          {/* Password field: edit the shared input style to change its appearance. */}
           {(mode === "login" || mode === "register") && (
             <label style={{ display: "grid", gap: 7, color: "#334155", fontWeight: 700 }}>
               {copy.password}
@@ -430,6 +443,7 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
             </label>
           )}
 
+          {/* Password confirmation field: keep its layout consistent with the password field. */}
           {mode === "register" && (
             <label style={{ display: "grid", gap: 7, color: "#334155", fontWeight: 700 }}>
               {copy.confirmation}
@@ -437,6 +451,7 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
             </label>
           )}
 
+          {/* One-time code field: centered digits and letter spacing make the six-digit code easier to read. */}
           {mode === "verify" && (
             <label style={{ display: "grid", gap: 7, color: "#334155", fontWeight: 700 }}>
               {copy.code}
@@ -444,6 +459,7 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
             </label>
           )}
 
+          {/* New password fields: both inputs use the shared style for a consistent reset flow. */}
           {mode === "reset" && (
             <>
               <label style={{ display: "grid", gap: 7, color: "#334155", fontWeight: 700 }}>
@@ -457,9 +473,12 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
             </>
           )}
 
+          {/* Error message: the pale-red panel is used for validation and request failures. */}
           {error && <div role="alert" style={{ padding: 12, borderRadius: 10, background: "#FEF2F2", color: "#B91C1C", textAlign: "center", fontWeight: 700 }}>{error}</div>}
+          {/* Success message: the pale-green panel confirms the current recovery step. */}
           {success && <div role="status" aria-live="polite" style={{ padding: 12, borderRadius: 10, background: "#EFFAF3", color: "#166534", textAlign: "center", fontWeight: 700, lineHeight: 1.7 }}>{success}</div>}
 
+          {/* Main form button: edit its height, blue background, shadow, and disabled state here. */}
           <button
             type="submit"
             disabled={loading}
@@ -468,6 +487,7 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
             {submitLabel}
           </button>
 
+          {/* Forgot-password action: update its link color and spacing to restyle this secondary action. */}
           {mode === "login" && (
             <button type="button" onClick={startPasswordRecovery} style={{ justifySelf: "center", border: 0, background: "transparent", color: "#1761F5", fontWeight: 700, cursor: "pointer", padding: 4 }}>
               {copy.forgotLink}
@@ -475,9 +495,11 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
           )}
           {mode === "verify" && (
             <button type="button" onClick={startPasswordRecovery} style={{ justifySelf: "center", border: 0, background: "transparent", color: "#1761F5", fontWeight: 700, cursor: "pointer", padding: 4 }}>
+              {/* Resend-code action: keep its link style consistent with the other secondary actions. */}
               {copy.resendCode}
             </button>
           )}
+          {/* Back-to-login action: edit the muted link color and alignment here. */}
           {(mode === "forgot" || mode === "verify" || mode === "reset") && (
             <button type="button" onClick={() => switchMode("login")} style={{ justifySelf: "center", border: 0, background: "transparent", color: "#64748B", fontWeight: 700, cursor: "pointer", padding: 4 }}>
               {copy.backToLogin}
