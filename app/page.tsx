@@ -568,7 +568,6 @@ const aiStatusText =
 
   // The main page styles below control the page background, spacing, and overall visual layout.
   return (
-    {/* Main page canvas: adjust the gradient, spacing, and font here to restyle the full page. */}
     <main
       id="main-content"
       tabIndex={-1}
@@ -600,6 +599,7 @@ const aiStatusText =
         overflowX: "clip",
       }}
     >
+      {/* Main page canvas: adjust the gradient, spacing, and font here to restyle the full page. */}
       <a className="factroot-skip-link" href="#news-input">
         {language === "ar" ? "تجاوز إلى إدخال الخبر" : "Skip to news input"}
       </a>
@@ -1094,7 +1094,6 @@ const aiStatusText =
                     {language === "ar" ? "السجل" : "History"}
                   </Link>
                   {currentUser.role === "admin" && (
-                    {/* Admin menu link: this item is shown only to users with the admin role. */}
                     <Link
                       href="/admin"
                       role="menuitem"
@@ -1107,6 +1106,7 @@ const aiStatusText =
                         fontWeight: 700,
                       }}
                     >
+                      {/* Admin menu link: this item is shown only to users with the admin role. */}
                       {language === "ar" ? "لوحة الإدارة" : "Admin Dashboard"}
                     </Link>
                   )}
@@ -1134,7 +1134,6 @@ const aiStatusText =
               )}
             </div>
           ) : (
-            {/* Login button: update the blue fill, radius, and shadow to restyle the main account action. */}
             <button
               type="button"
               onClick={() => setAuthOpen(true)}
@@ -1150,6 +1149,7 @@ const aiStatusText =
                 boxShadow: "0 5px 12px rgba(37,99,235,.22)",
               }}
             >
+              {/* Login button: update the blue fill, radius, and shadow to restyle the main account action. */}
              {language === "ar" ? "تسجيل الدخول" : "Login"}
             </button>
           )}
@@ -1486,7 +1486,6 @@ const aiStatusText =
         </div>
 
         {!currentUser && guestUsage && (
-          {/* Guest usage notice: these background and text colors distinguish remaining attempts from the limit. */}
           <div
             style={{
               marginTop: 18,
@@ -1498,6 +1497,7 @@ const aiStatusText =
               fontWeight: 700,
             }}
           >
+            {/* Guest usage notice: these background and text colors distinguish remaining attempts from the limit. */}
             {guestUsage.remaining > 0
               ? language === "ar"
                 ? `تبقّى لك ${guestUsage.remaining} من أصل ${guestUsage.limit} محاولات كزائر.`
@@ -1537,7 +1537,6 @@ const aiStatusText =
           </h2>
 
           {result.url_safety && (
-            {/* URL safety panel: update the warning and safe-state colors without changing the verdict logic. */}
             <div
               role="status"
               aria-live="polite"
@@ -1548,6 +1547,7 @@ const aiStatusText =
                 color: result.url_safety.verdict === "unsafe" ? "#991B1B" : "#1E3A8A",
               }}
             >
+              {/* URL safety panel: update the warning and safe-state colors without changing the verdict logic. */}
               <h3 style={{ marginTop: 0 }}>
   {language === "ar" ? "فحص أمان الرابط" : "Link Safety Check"}
 </h3>
@@ -1642,7 +1642,6 @@ const aiStatusText =
             {aiStatusText}
           </div>
           {aiExplanation && (
-  {/* AI explanation card: edit its pale-blue surface, text color, and line spacing here. */}
   <div
     style={{
       padding: 18,
@@ -1653,6 +1652,7 @@ const aiStatusText =
       lineHeight: 1.9,
     }}
   >
+    {/* AI explanation card: edit its pale-blue surface, text color, and line spacing here. */}
     <strong>
       {language === "ar" ? "تحليل الذكاء الاصطناعي:" : "AI analysis:"}
     </strong>{" "}
@@ -1670,7 +1670,6 @@ const aiStatusText =
           {/* أفضل مصدر */}
 
           {result.best_match ? (
-            {/* Official evidence card: this container groups the trusted account and matching post. */}
             <div
               style={{
                 background: "#F8FAFC",
@@ -1679,6 +1678,7 @@ const aiStatusText =
                 padding: 25,
               }}
             >
+              {/* Official evidence card: this container groups the trusted account and matching post. */}
               <h3
                 style={{
                   color: "#1E3A8A",
