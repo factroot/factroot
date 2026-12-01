@@ -13,6 +13,11 @@ from pydantic import BaseModel, HttpUrl
 
 from backend.auth import find_user_by_session, get_connection, router as auth_router
 from backend.ai_verifier import analyze_claim_with_ai
+from backend.keyword_extractor import (
+    build_x_search_query,
+    extract_keywords,
+    select_search_keywords,
+)
 
 
 # =========================
@@ -329,184 +334,6 @@ def check_url_safety(
 
 
 # =========================
-# تنظيف وتوحيد النص العربي
-# =========================
-
-def _remove_urls_and_markers(text):
-    # إزالة الروابط
-    text = re.sub(
-        r"https?://\S+",
-        " ",
-        text
-    )
-
-    # إزالة الهاشتاق والمنشن
-    text = text.replace("#", " ")
-    text = text.replace("@", " ")
-
-    return text
-
-
-def _normalize_arabic_characters(text):
-    # إزالة التشكيل العربي
-    arabic_diacritics = re.compile(
-        r"[\u0617-\u061A\u064B-\u0652\u0670\u0640]"
-    )
-
-    text = re.sub(
-        arabic_diacritics,
-        "",
-        text
-    )
-
-    # =========================
-    # توحيد أشكال الألف والهمزة
-    # =========================
-
-    # أ / إ / آ / ٱ  تصبح ا
-    text = re.sub(
-        r"[أإآٱ]",
-        "ا",
-        text
-    )
-
-    # =========================
-    # توحيد الألف المقصورة
-    # =========================
-
-    # ى تصبح ي
-    text = text.replace(
-        "ى",
-        "ي"
-    )
-
-    # =========================
-    # توحيد التاء المربوطة
-    # =========================
-
-    # ة تصبح ه
-    text = text.replace(
-        "ة",
-        "ه"
-    )
-
-    # =========================
-    # توحيد أشكال الياء
-    # =========================
-
-    # ى تم التعامل معها فوق
-    # ويمكن أيضًا التعامل مع الياء الفارسية
-    text = text.replace(
-        "ی",
-        "ي"
-    )
-
-    return text
-
-
-def _remove_punctuation_and_normalize_spaces(text):
-    # =========================
-    # إزالة علامات الترقيم والرموز
-    # =========================
-
-    text = re.sub(
-        r"[^\w\s]",
-        " ",
-        text
-    )
-
-    # =========================
-    # توحيد المسافات
-    # =========================
-
-    text = re.sub(
-        r"\s+",
-        " ",
-        text
-    )
-
-    return text
-
-
-def clean_text(text):
-    text = _remove_urls_and_markers(text)
-    text = _normalize_arabic_characters(text)
-    text = _remove_punctuation_and_normalize_spaces(text)
-
-    return text.strip().lower()
-
-
-# =========================
-# استخراج الكلمات المهمة
-# =========================
-
-def _filter_keywords(words, stop_words):
-    keywords = []
-
-    for word in words:
-
-        # تجاهل الكلمات القصيرة جدًا
-        if len(word) < 3:
-            continue
-
-        # تجاهل الكلمات العامة
-        if word in stop_words:
-            continue
-
-        # عدم تكرار الكلمة
-        if word not in keywords:
-            keywords.append(word)
-
-    return keywords
-
-
-def extract_keywords(text):
-
-    text = clean_text(text)
-
-    words = text.split()
-
-    # الكلمات الشائعة التي لا تساعد كثيرًا في البحث
-    stop_words = {
-        "من",
-        "في",
-        "على",
-        "الى",
-        "عن",
-        "مع",
-        "هذا",
-        "هذه",
-        "ذلك",
-        "تلك",
-        "هو",
-        "هي",
-        "تم",
-        "قد",
-        "ما",
-        "لا",
-        "لم",
-        "لن",
-        "ان",
-        "إن",
-        "و",
-        "او",
-        "ثم",
-        "كما",
-        "بعد",
-        "قبل",
-        "خلال",
-        "اليوم",
-        "امس",
-        "غدا",
-        "الذي",
-        "التي",
-        "الذين",
-    }
-
-    return _filter_keywords(words, stop_words)
-
-
-# =========================
 # البحث في X
 # =========================
 
@@ -700,24 +527,14 @@ def check_news(
             "message": "لا توجد مصادر موثوقة نشطة حاليًا.",
         }
 
-    # Keep the original spelling for X, but filter stop words and duplicates
-    # using the normalized keyword list. This avoids searching mostly on filler
-    # words at the beginning of a news sentence.
-    normalized_keywords = set(keywords)
-    search_words = []
-    seen_search_words = set()
-    for raw_word in news.text.split():
-        original_word = raw_word.strip(".,،!؟:;؛#@()[]{}\\\"'")
-        normalized_word = clean_text(original_word)
-        if (
-            len(normalized_word) >= 3
-            and normalized_word in normalized_keywords
-            and normalized_word not in seen_search_words
-        ):
-            search_words.append(original_word)
-            seen_search_words.add(normalized_word)
-        if len(search_words) == 8:
-            break
+    # Select the highest-ranked 30% of unique informative words from the full news.
+    # Short news keeps at least five terms when available; long news is capped at 20.
+    search_words = select_search_keywords(
+        news.text,
+        keywords,
+        percentage=0.30,
+        max_keywords=20,
+    )
 
     if not search_words:
         return {
@@ -731,16 +548,7 @@ def check_news(
 
     for account in trusted_accounts:
 
-        keyword_query = " OR ".join(
-            f'"{word}"'
-            for word in search_words
-        )
-
-        query = (
-            f"from:{account} "
-            f"({keyword_query}) "
-            f"-is:retweet"
-        )
+        query = build_x_search_query(account, search_words)
 
         try:
 
@@ -880,6 +688,13 @@ def check_news(
         "status": overall_status,
         "news": news.text,
         "keywords": keywords,
+        "search_keywords": search_words,
+        "keyword_selection": {
+            "percentage": 30,
+            "candidate_count": len(keywords),
+            "selected_count": len(search_words),
+            "maximum": 20,
+        },
         "accounts_checked": trusted_accounts,
         "best_match": best_match,
         "results": results,
