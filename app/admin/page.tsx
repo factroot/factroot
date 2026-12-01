@@ -393,8 +393,8 @@ export default function AdminPage() {
   // Access-denied view: this fallback uses the same dashboard palette and simple centered card layout.
   if (accessDenied) {
     return (
-      {/* Access-denied page background and alignment: edit the canvas and card placement here. */}
       <main dir={isArabic ? "rtl" : "ltr"} style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: palette.page, padding: 20, fontFamily: "Arial, sans-serif" }}>
+        {/* Access-denied page background and alignment: edit the canvas and card placement here. */}
         <section style={{ ...cardStyle, maxWidth: 520, textAlign: "center", padding: 40 }}>
           {/* Access-denied controls: these buttons let the visitor change language and theme on this screen. */}
           <div style={{ display: "flex", justifyContent: "center", gap: 8, marginBottom: 24, flexWrap: "wrap" }}>
@@ -411,7 +411,6 @@ export default function AdminPage() {
           <h1 style={{ color: "#B91C1C" }}>{t.accessTitle}</h1>
           <p style={{ color: palette.muted, lineHeight: 1.8 }}>{t.accessDescription}</p>
           {/* Back-to-home link: change its link color and weight through the palette. */}
-          {/* Website navigation link: change its color and text decoration to restyle this action. */}
           <Link href="/" style={{ color: palette.link, fontWeight: 800 }}>{t.backHome}</Link>
         </section>
       </main>
@@ -420,8 +419,8 @@ export default function AdminPage() {
 
   // Main dashboard layout: the page background, text color, and content spacing are set below.
   return (
-    {/* Dashboard canvas: edit the page background, outer padding, and default text color here. */}
     <main dir={isArabic ? "rtl" : "ltr"} style={{ minHeight: "100vh", padding: "28px 20px 60px", background: palette.page, color: palette.text, fontFamily: "Arial, sans-serif", transition: "background .2s,color .2s" }}>
+      {/* Dashboard canvas: edit the page background, outer padding, and default text color here. */}
       {/* Dashboard header: contains the brand, language and theme controls, admin greeting, and navigation. */}
       <header style={{ maxWidth: 1150, margin: "0 auto 28px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -449,6 +448,7 @@ export default function AdminPage() {
             <button type="button" onClick={() => changeTheme(false)} aria-pressed={!darkMode} title={t.light} style={{ ...buttonStyle, background: !darkMode ? "#FFFFFF" : "transparent", color: !darkMode ? "#2563EB" : palette.muted, border: "none" }}>☀️</button>
           </div>
           {admin && <span style={{ color: palette.muted }}>{t.welcome} {admin.name}</span>}
+          {/* Website navigation link: change its color and text decoration to restyle this action. */}
           <Link href="/" style={{ color: palette.link, textDecoration: "none", fontWeight: 700 }}>{t.site}</Link>
           {/* Logout button: the red border and text make this account action easy to identify. */}
           <button onClick={logout} style={{ ...buttonStyle, border: "1px solid #FCA5A5", color: "#DC2626" }}>{t.logout}</button>
@@ -478,8 +478,8 @@ export default function AdminPage() {
               [t.suspendedUsers, stats.suspended_users, "#DC2626"],
               [t.checks, stats.checks, "#7C3AED"],
             ].map(([label, value, color]) => (
-              {/* Statistic card: update the shared card style and number size for every metric. */}
               <div key={String(label)} style={cardStyle}>
+                {/* Statistic card: update the shared card style and number size for every metric. */}
                 <span style={{ color: palette.muted, fontWeight: 700 }}>{label}</span>
                 <strong style={{ display: "block", marginTop: 10, color: String(color), fontSize: 31 }}>{value}</strong>
               </div>
@@ -519,8 +519,8 @@ export default function AdminPage() {
                       </td>
                       <td style={{ padding: 14 }}>
                         {user.role === "user" ? (
-                          {/* User status button: update its border and text colors for activate or suspend actions. */}
                           <button type="button" onClick={() => changeStatus(user)} disabled={updatingId === user.id} aria-label={`${user.is_active ? t.deactivate : t.activate} ${user.name}`} style={{ padding: "7px 11px", border: `1px solid ${user.is_active ? "#FCA5A5" : "#86EFAC"}`, borderRadius: 8, background: palette.button, color: user.is_active ? "#DC2626" : "#16A34A", fontWeight: 700, cursor: updatingId === user.id ? "wait" : "pointer" }}>
+                            {/* User status button: update its border and text colors for activate or suspend actions. */}
                             {updatingId === user.id ? t.activating : user.is_active ? t.deactivate : t.activate}
                           </button>
                         ) : <span style={{ color: palette.muted }}>—</span>}
@@ -549,8 +549,8 @@ export default function AdminPage() {
             </form>
             <div style={{ display: "grid", gap: 10 }}>
               {sources.map((source) => (
-                {/* Trusted source row: edit its border, background, padding, and alignment here. */}
                 <div key={source.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 14, flexWrap: "wrap", padding: 14, border: `1px solid ${palette.border}`, borderRadius: 12, background: palette.sourceCard }}>
+                  {/* Trusted source row: edit its border, background, padding, and alignment here. */}
                   <div>
                     <strong style={{ display: "block", color: palette.text, marginBottom: 4 }}>{displaySourceName(source)}</strong>
                     <span dir="ltr" style={{ color: palette.link }}>@{source.account}</span>
