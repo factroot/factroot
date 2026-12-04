@@ -393,7 +393,6 @@ export default function AuthModal({ isOpen, onClose, onAuthenticated, language }
         {(mode === "login" || mode === "register") && (
           <div role="tablist" aria-label={language === "ar" ? "نوع عملية الحساب" : "Account action"} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, padding: 5, marginBottom: 24, borderRadius: 13, background: "#EFF5FF" }}>
             {(["login", "register"] as const).map((item) => (
-              {/* Login/register tabs: edit the active tab background, text color, radius, and shadow here. */}
               <button
                 key={item}
                 type="button"
