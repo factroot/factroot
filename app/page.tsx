@@ -177,13 +177,28 @@ export default function Home() {
       return;
     }
     const inputText = news.trim();
-    const isUrl =
-      /^(https?:\/\/|www\.)/i.test(inputText) ||
-      /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}(?:[/:?#][^\s]*)?$/i.test(inputText);
 
-    const normalizedUrl = isUrl
-      ? (/^https?:\/\//i.test(inputText) ? inputText : `https://${inputText}`)
-      : "";
+const hasHttpScheme = /^https?:\/\//i.test(inputText);
+
+// Detect inputs that look like URLs, including URLs without a protocol.
+const looksLikeUrl =
+  /^(?:[a-z][a-z0-9+.-]*:\/\/|www\.)/i.test(inputText) ||
+  /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}(?:[/:?#][^\s]*)?$/i.test(inputText);
+
+// Do not automatically add HTTPS to incomplete URLs.
+if (looksLikeUrl && !hasHttpScheme) {
+  setError(
+    language === "ar"
+      ? "الرابط غير مكتمل. يجب أن يبدأ بـ http:// أو https://."
+      : "The URL is incomplete. It must start with http:// or https://."
+  );
+  setResult(null);
+  return;
+}
+
+const isUrl = hasHttpScheme;
+const normalizedUrl = isUrl ? inputText : "";
+
 
     const endpoint = isUrl
       ? "http://localhost:8000/check-url"
